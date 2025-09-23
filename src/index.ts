@@ -10,8 +10,11 @@ import { ObjectArray } from "./3-objects-arrays";
 import { myInterface } from "./4-interface";
 import alliances from "./5-type-alliances";
 import bundles from "./bundles";
+import safaricom from "./safaricom";
+
+safaricom();
 
 //myInterface();
 //ObjectArray();
 //alliances();
-bundles();
+//bundles();
