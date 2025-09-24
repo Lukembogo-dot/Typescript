@@ -11,10 +11,18 @@ import { myInterface } from "./4-interface";
 import alliances from "./5-type-alliances";
 import bundles from "./bundles";
 import safaricom from "./safaricom";
+import loops from "./6-loops";
+import { destructuringExample } from "./destructuring";
+import { fetchPosts } from "./async-await";
 
-safaricom();
+//fetchPosts();
+
+//destructuringExample();
+
+//safaricom();
+//loops();
 
 //myInterface();
 //ObjectArray();
 //alliances();
-//bundles();
+bundles();

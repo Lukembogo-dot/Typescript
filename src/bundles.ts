@@ -1,33 +1,57 @@
+import * as readline from 'readline'
 const bundles = () => {
     console.log("Welcome! Here is our available data bundles offers:");
    
-    function displayBundles(): void {
-        console.log("1. Daily Bundle: 100MB for ksh 10");
-        console.log("2. Weekly Bundle: 500MB for ksh 50");
-        console.log("3. Weekly Bundle: 1GB for ksh 100");
-        console.log("4. Monthly Bundle: 10GB for ksh 500");
-        console.log("5. Monthly Bundle: 20GB for ksh 1000");
-        console.log("This offer is valid for 30 days.");
-    }
+    const rl = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout
+    });
 
-    function getBundlePrice(offers: number): string{
-        switch (offers) {
+    rl.question("Hello! Welcome: ", (answer) => {
+        console.log(`Hey: ${answer}, you are welcome to Safaricom's data bundles offers.`);
+
+         console.log("1GB @ Ksh. 100");
+        console.log("2GB @ Ksh. 200");
+        console.log("3GB @ Ksh. 300");
+        console.log("4GB @ Ksh. 400");
+        console.log("5GB @ Ksh. 500");      
+
+
+    rl.question("Choose your desired bundle", (answer) =>{
+        const choice = parseInt(answer);
+        // mainmenu()/;
+        switch(choice){
             case 1:
-                return "Daily Bundle: 100MB for ksh 10";
+                console.log("You have successfully purchased 1GB");
+                break;
             case 2:
-                return "Weekly Bundle: 500MB for ksh 50";
+                console.log("You have successfully purchased 2GB");
+                break;
             case 3:
-                return "Weekly Bundle: 1GB for ksh 100";
+                console.log("You have successfully purchased 3GB");
+                break;
             case 4:
-                return "Monthly Bundle: 10GB for ksh 500";
+                console.log("You have successfully purchased 4GB");
+                break;
             case 5:
-                return "Monthly Bundle: 20GB for ksh 1000";
+                console.log("You have successfully purchased 5GB");
+                break;
             default:
-                return "Invalid bundle";
+                console.log("Invalid bundle selected");
+                break;
         }
+        rl.question("Do you want to continue?", (answer) => {
+            if (answer.toLowerCase() === "yes") {
+                bundles();
+            }
+        }
+    
+        )
+    })
+
+     });
+    
+    rl.close
     }
-    displayBundles();
-    let selectedBundle = getBundlePrice(8);
-    console.log(`\nYou have selected: ${selectedBundle}`);
-}
-export default bundles;
+    export default bundles
+
